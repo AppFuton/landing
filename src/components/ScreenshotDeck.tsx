@@ -1,25 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
 
-const SCREENSHOTS = [
-  '/screenshots/1.png',
-  '/screenshots/2.png',
-  '/screenshots/3.png',
-  '/screenshots/4.png',
-  '/screenshots/5.png',
-];
+const SCREENSHOT_BASE_URL =
+  'https://raw.githubusercontent.com/AppFuton/Futon/devel/metadata/en-US/images/phoneScreenshots';
+
+const SCREENSHOTS = [1, 2, 3, 4, 5, 6].map((num) => `${SCREENSHOT_BASE_URL}/${num}.png`);
 
 // Fanned deck positions (from back to front)
 const DECK_POSITIONS = [
-  { rotation: -8, x: -25, y: 20 },
-  { rotation: -4, x: -10, y: -5 },
-  { rotation: 2, x: 5, y: 10 },
-  { rotation: 6, x: 20, y: -10 },
+  { rotation: -10, x: -30, y: 24 },
+  { rotation: -6, x: -18, y: 4 },
+  { rotation: -2, x: -6, y: -8 },
+  { rotation: 3, x: 8, y: 6 },
+  { rotation: 7, x: 22, y: -6 },
   { rotation: -1, x: 0, y: 0 }, // Top-most card is centered
 ];
 
 export const ScreenshotDeck: React.FC = () => {
   // deck stores the indices of screenshots in order from back to front (highest index is top card)
-  const [deck, setDeck] = useState<number[]>([0, 1, 2, 3, 4]);
+  const [deck, setDeck] = useState<number[]>([0, 1, 2, 3, 4, 5]);
   const [animatingIndex, setAnimatingIndex] = useState<number | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const isHoveredRef = useRef(false);
@@ -80,7 +78,7 @@ export const ScreenshotDeck: React.FC = () => {
           // zIndex logic: 
           // If animating (sliding left), it must stay on top of everything (zIndex 60)
           // If hovered, zIndex 50
-          // Otherwise, indexed base zIndex (1 to 5)
+          // Otherwise, indexed base zIndex (1 to 6)
           let zIndex = deckPosIndex + 1;
           if (isAnimating) {
             zIndex = 60;

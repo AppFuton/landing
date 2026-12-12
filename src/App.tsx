@@ -182,7 +182,7 @@ function MainContent() {
   const downloadHeadingText = useTypewriter('$ wget futon.apk', 60, 0, downloadHeading.isInView);
   
   const newsletterHeading = useInView();
-  const newsletterHeadingText = useTypewriter('> ./subscribe --updates', 60, 0, newsletterHeading.isInView);
+  const newsletterHeadingText = useTypewriter('$ ping devs.futon.wtf', 60, 0, newsletterHeading.isInView);
 
   return (
     <div className="relative">

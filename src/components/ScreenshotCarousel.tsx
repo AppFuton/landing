@@ -5,6 +5,9 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 
+const SCREENSHOT_BASE_URL =
+  'https://raw.githubusercontent.com/AppFuton/Futon/devel/metadata/en-US/images/phoneScreenshots';
+
 export const ScreenshotCarousel: React.FC = () => {
   const screenshots = [1, 2, 3, 4, 5, 6];
 
@@ -26,7 +29,7 @@ export const ScreenshotCarousel: React.FC = () => {
           <SwiperSlide key={num}>
             <div className="rounded-xl overflow-hidden transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 hover:ring-1 hover:ring-primary/50 bg-surface-elevated">
               <img 
-                src={`/screenshots/${num}.png`} 
+                src={`${SCREENSHOT_BASE_URL}/${num}.png`} 
                 alt={`Screenshot ${num}`} 
                 className="w-full h-auto object-cover opacity-90 hover:opacity-100 transition-opacity"
               />
